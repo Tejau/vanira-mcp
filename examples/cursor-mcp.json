@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vanira": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/vanira-mcp/dist/index.js"],
+      "env": {
+        "VANIRA_API_KEY": "sk_live_YOUR_KEY",
+        "VANIRA_API_BASE": "https://api.vanira.io"
+      }
+    }
+  }
+}
