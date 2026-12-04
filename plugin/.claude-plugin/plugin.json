@@ -9,6 +9,10 @@
   },
   "homepage": "https://vanira.io",
   "repository": "https://github.com/Tejau/vanira-mcp",
+  "documentationUrl": "https://github.com/Tejau/vanira-mcp#readme",
+  "privacyPolicyUrl": "https://vanira.io/legal/privacy",
+  "termsOfServiceUrl": "https://vanira.io/legal/terms",
+  "supportUrl": "https://vanira.io/contact",
   "license": "MIT",
   "keywords": [
     "voice-ai",
