@@ -1,11 +1,10 @@
 {
   "mcpServers": {
     "vanira": {
-      "command": "npx",
-      "args": ["-y", "@vanira/mcp@0.1.1"],
-      "env": {
-        "VANIRA_API_KEY": "${user_config.api_key}",
-        "VANIRA_API_BASE": "${user_config.api_base}"
+      "type": "http",
+      "url": "https://api.vanira.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
       }
     }
   }

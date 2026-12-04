@@ -28,8 +28,8 @@ Connect Claude to your [Vanira](https://vanira.io) voice AI account. Ask in plai
 
 ## What it runs and where data goes
 
-- It starts the open-source MCP server [`@vanira/mcp`](https://www.npmjs.com/package/@vanira/mcp) (version 0.1.1, pinned) with `npx`. Source: [github.com/Tejau/vanira-mcp](https://github.com/Tejau/vanira-mcp).
-- It talks only to the Vanira API (`https://api.vanira.io`) using your own key. Nothing is sent anywhere else, and the plugin stores nothing itself.
+- It connects to Vanira's hosted MCP server at `https://api.vanira.io/mcp`. Nothing is installed or run on your computer. The same tools are open source in [`@vanira/mcp`](https://github.com/Tejau/vanira-mcp) if you'd rather run them locally.
+- It talks only to the Vanira API (`https://api.vanira.io`), sending your own key with each request. Nothing is sent anywhere else, and the plugin stores nothing itself.
 - `trigger_call` places **real phone calls** that use your Vanira balance. It is marked as a destructive tool, so Claude asks before each call. Check the number and agent before you approve.
 - Lists (leads, campaigns) come back 50 rows at a time, so Claude only sees what it asks for.
 - What the API stores about your agents, calls and leads is covered by the [Vanira privacy policy](https://vanira.io/legal/privacy).

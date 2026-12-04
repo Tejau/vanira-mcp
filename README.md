@@ -36,14 +36,16 @@ Every tool has a title and MCP annotations: the list/get tools are read-only, `c
 2. Add the MCP server to your client (examples below).
 3. Ask the agent things like: “List my calling agents” or “Call +91… with agent \<uuid\>”.
 
-### Claude Code plugin
+### Claude Code plugin (hosted, nothing to install)
 
 ```bash
 claude plugin marketplace add Tejau/vanira-mcp
 claude plugin install vanira@vanira-plugins
 ```
 
-Claude asks for your API key once and keeps it in your system's secure credential store. The plugin lives in [`plugin/`](plugin/).
+Claude asks for your API key once and keeps it in your system's secure credential store. The plugin connects to Vanira's hosted MCP server at `https://api.vanira.io/mcp` (same tools as this package), so nothing runs on your computer. It lives in [`plugin/`](plugin/).
+
+Any MCP client that supports Streamable HTTP can use the hosted server too: URL `https://api.vanira.io/mcp`, header `Authorization: Bearer sk_live_...`.
 
 ### Cursor (`~/.cursor/mcp.json` or project `.cursor/mcp.json`)
 
