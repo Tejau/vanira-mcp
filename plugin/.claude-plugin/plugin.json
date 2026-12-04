@@ -1,8 +1,8 @@
 {
   "name": "vanira",
   "displayName": "Vanira Voice AI",
-  "version": "0.2.0",
-  "description": "Manage Vanira voice AI agents, place phone calls, and check calls, campaigns and leads from Claude.",
+  "version": "0.3.0",
+  "description": "Create Vanira voice AI agents, place test calls, run calling campaigns, and check calls, transcripts and leads from Claude.",
   "author": {
     "name": "Vanira",
     "url": "https://vanira.io"

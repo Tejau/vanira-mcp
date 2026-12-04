@@ -43,7 +43,7 @@ claude plugin marketplace add Tejau/vanira-mcp
 claude plugin install vanira@vanira-plugins
 ```
 
-Claude asks for your API key once and keeps it in your system's secure credential store. The plugin connects to Vanira's hosted MCP server at `https://api.vanira.io/mcp` (same tools as this package), so nothing runs on your computer. It lives in [`plugin/`](plugin/).
+Claude asks for your API key once and keeps it in your system's secure credential store. The plugin connects to Vanira's hosted MCP server at `https://api.vanira.io/mcp` (this package's tools plus campaign management), so nothing runs on your computer. It lives in [`plugin/`](plugin/).
 
 Any MCP client that supports Streamable HTTP can use the hosted server too: URL `https://api.vanira.io/mcp`, header `Authorization: Bearer sk_live_...`.
 
@@ -122,7 +122,8 @@ npm publish --access public
 - Requests time out after 30 seconds.
 - Publishable keys (`pk_*`) are refused at start: use a secret key (`sk_live_*`).
 - Do not commit API keys. Keep them in MCP env config (the Claude plugin keeps it in your system's credential store).
-- `trigger_call` places real phone calls when `type` is `sip`.
+- `trigger_call` places real phone calls when `type` is `sip`. The hosted plugin treats it as a test call (20 per hour per account) and adds campaign tools for calling leads.
+- Calls are recorded and transcribed. The agent's welcome message is what people hear first: put your AI-disclosure and recording notice there where the law requires it. You are responsible for consent to call each number.
 - Privacy policy: [vanira.io/legal/privacy](https://vanira.io/legal/privacy). Issues: [github.com/Tejau/vanira-mcp/issues](https://github.com/Tejau/vanira-mcp/issues).
 
 ## Test
