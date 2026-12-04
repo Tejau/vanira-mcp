@@ -21,9 +21,10 @@ export function loadConfig(): VaniraMcpConfig {
     );
   }
 
-  if (!apiKey.startsWith("sk_") && !apiKey.startsWith("pk_")) {
-    // Allow JWT-looking tokens for local dashboard testing, but warn via message shape.
-    // Publishable keys cannot create SIP calls or read call history.
+  if (apiKey.startsWith("pk_")) {
+    throw new Error(
+      "VANIRA_API_KEY is a publishable key (pk_*). Use a secret key (sk_live_*) from the Vanira dashboard: publishable keys can't place calls or read calls, leads or campaigns.",
+    );
   }
 
   return { apiBase, apiKey };

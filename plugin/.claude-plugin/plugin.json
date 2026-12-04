@@ -1,0 +1,29 @@
+{
+  "name": "vanira",
+  "displayName": "Vanira Voice AI",
+  "version": "0.1.1",
+  "description": "Manage Vanira voice AI agents, place phone calls, and check calls, campaigns and leads from Claude.",
+  "author": {
+    "name": "Vanira",
+    "url": "https://vanira.io"
+  },
+  "homepage": "https://vanira.io",
+  "repository": "https://github.com/Tejau/vanira-mcp",
+  "license": "MIT",
+  "keywords": ["voice-ai", "phone-calls", "telecalling", "agents", "campaigns", "leads", "mcp"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Vanira API key",
+      "description": "Secret key (sk_live_...) from dashboard.vanira.io → API keys.",
+      "required": true,
+      "sensitive": true
+    },
+    "api_base": {
+      "type": "string",
+      "title": "API base URL",
+      "description": "Leave as is unless Vanira support tells you otherwise.",
+      "default": "https://api.vanira.io"
+    }
+  }
+}

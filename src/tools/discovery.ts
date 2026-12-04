@@ -2,9 +2,10 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { VaniraClient } from "../client.js";
 import { errorResult, jsonResult } from "../client.js";
+import { register } from "./register.js";
 
 export function registerDiscoveryTools(server: McpServer, client: VaniraClient) {
-  server.tool(
+  register(server,
     "list_voices",
     "List active TTS voices from Vanira discovery. Use when picking a voice for an agent. Inactive TTS providers are excluded by the API.",
     {
@@ -68,7 +69,7 @@ export function registerDiscoveryTools(server: McpServer, client: VaniraClient) 
     },
   );
 
-  server.tool(
+  register(server,
     "list_models",
     "List active LLM / AI models available for Vanira agents (GET /discovery/models).",
     {
@@ -96,7 +97,7 @@ export function registerDiscoveryTools(server: McpServer, client: VaniraClient) 
     },
   );
 
-  server.tool(
+  register(server,
     "list_transcription_models",
     "List active speech-to-text (STT) models (GET /discovery/transcription-models). Prefer sarvam-saaras-realtime-v4-telephony for phone agents.",
     {

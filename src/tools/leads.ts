@@ -1,28 +1,29 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { VaniraClient } from "../client.js";
-import { errorResult, jsonResult } from "../client.js";
+import { errorResult, jsonResult, page } from "../client.js";
+import { register } from "./register.js";
 
 export function registerLeadTools(server: McpServer, client: VaniraClient) {
-  server.tool(
+  register(server,
     "list_leads",
-    "List CRM leads for the authenticated client (GET /leads). Scope: leads:read.",
+    "List CRM leads (GET /leads), 50 per page by default. search matches any field (name, phone, email).",
     {
-      limit: z.number().int().min(1).max(500).optional().describe("Optional page size if supported."),
-      offset: z.number().int().min(0).optional().describe("Optional offset if supported."),
-      search: z.string().optional().describe("Optional name/phone search if supported by API."),
+      limit: z.number().int().min(1).max(200).optional().describe("Page size, default 50."),
+      offset: z.number().int().min(0).optional().describe("Rows to skip."),
+      search: z.string().optional().describe("Case-insensitive text to match."),
     },
     async ({ limit, offset, search }) => {
       try {
-        const data = await client.get("/leads", { limit, offset, search });
-        return jsonResult(data);
+        const data = await client.get<{ leads?: unknown[] }>("/leads");
+        return jsonResult(page(data?.leads, { limit, offset, search }, "leads"));
       } catch (err) {
         return errorResult(err);
       }
     },
   );
 
-  server.tool(
+  register(server,
     "get_lead",
     "Get one lead by UUID (GET /leads/:id).",
     {
@@ -38,7 +39,7 @@ export function registerLeadTools(server: McpServer, client: VaniraClient) {
     },
   );
 
-  server.tool(
+  register(server,
     "list_lead_groups",
     "List lead groups for the client (GET /leads/groups).",
     {},

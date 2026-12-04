@@ -16,6 +16,9 @@ import { registerAgentTools } from "./tools/agents.js";
 import { registerCallingTools } from "./tools/calling.js";
 import { registerCampaignTools } from "./tools/campaigns.js";
 import { registerLeadTools } from "./tools/leads.js";
+import { createRequire } from "node:module";
+
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 async function main() {
   const config = loadConfig();
@@ -23,7 +26,7 @@ async function main() {
 
   const server = new McpServer({
     name: "vanira",
-    version: "0.1.0",
+    version,
   });
 
   registerDiscoveryTools(server, client);

@@ -2,11 +2,12 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { VaniraClient } from "../client.js";
 import { errorResult, jsonResult } from "../client.js";
+import { register } from "./register.js";
 
 export function registerCallingTools(server: McpServer, client: VaniraClient) {
-  server.tool(
+  register(server,
     "trigger_call",
-    "Start an outbound SIP phone call or a web WebRTC call (POST /calls/create). Requires sk_live_* for SIP. Phone numbers must be E.164 (e.g. +919876543210).",
+    "Place a REAL outbound phone call (type sip) or start a browser WebRTC session (type web) with an agent (POST /calls/create). A sip call rings the number and uses paid call minutes: confirm the number and agent with the user first. Numbers must be E.164, e.g. +919876543210.",
     {
       agent_id: z.string().uuid().describe("Agent UUID that will handle the call."),
       type: z.enum(["sip", "web"]).describe("sip = outbound phone call; web = browser WebRTC session."),
@@ -46,7 +47,7 @@ export function registerCallingTools(server: McpServer, client: VaniraClient) {
     },
   );
 
-  server.tool(
+  register(server,
     "list_calls",
     "List recent calls for the authenticated client (GET /calls). Requires secret key, not publishable key.",
     {
@@ -68,7 +69,7 @@ export function registerCallingTools(server: McpServer, client: VaniraClient) {
     },
   );
 
-  server.tool(
+  register(server,
     "get_call",
     "Get one call by UUID (GET /calls/:id), including status and related metadata.",
     {

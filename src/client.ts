@@ -1,5 +1,7 @@
 import type { VaniraMcpConfig } from "./config.js";
 
+const REQUEST_TIMEOUT_MS = 30_000;
+
 export class VaniraApiError extends Error {
   constructor(
     message: string,
@@ -39,11 +41,21 @@ export class VaniraClient {
       headers["Content-Type"] = "application/json";
     }
 
-    const res = await fetch(url, {
-      method,
-      headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
-    });
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        method,
+        headers,
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+    } catch (err) {
+      const name = err instanceof Error ? err.name : "";
+      if (name === "TimeoutError" || name === "AbortError") {
+        throw new Error(`Vanira API did not answer within ${REQUEST_TIMEOUT_MS / 1000}s (${method} ${url.pathname}). Try again.`);
+      }
+      throw new Error(`Could not reach the Vanira API at ${this.config.apiBase}: ${err instanceof Error ? err.message : err}`);
+    }
 
     const text = await res.text();
     let parsed: unknown = text;
@@ -114,5 +126,34 @@ export function errorResult(err: unknown) {
   return {
     isError: true as const,
     content: [{ type: "text" as const, text: message }],
+  };
+}
+/**
+ * One page of a list the API returns whole (GET /leads, GET /campaigns), so a large account
+ * doesn't flood the model's context. search matches any field's text; status matches statusKey.
+ */
+export function page(
+  rows: unknown[] | undefined,
+  opts: { limit?: number; offset?: number; search?: string; status?: string; statusKey?: string },
+  key: string,
+) {
+  let list = Array.isArray(rows) ? rows : [];
+  if (opts.status && opts.statusKey) {
+    const want = opts.status.toLowerCase();
+    list = list.filter((r) => String((r as Record<string, unknown>)[opts.statusKey!] ?? "").toLowerCase() === want);
+  }
+  if (opts.search) {
+    const q = opts.search.toLowerCase();
+    list = list.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
+  }
+  const offset = opts.offset ?? 0;
+  const limit = opts.limit ?? 50;
+  const items = list.slice(offset, offset + limit);
+  return {
+    total: list.length,
+    offset,
+    returned: items.length,
+    has_more: offset + items.length < list.length,
+    [key]: items,
   };
 }

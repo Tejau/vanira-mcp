@@ -2,11 +2,12 @@ import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { VaniraClient } from "../client.js";
 import { errorResult, jsonResult } from "../client.js";
+import { register } from "./register.js";
 
 export function registerAgentTools(server: McpServer, client: VaniraClient) {
-  server.tool(
+  register(server,
     "list_agents",
-    "List Vanira agents for the authenticated client. Filter with kind=calling_agent or digital_human.",
+    "List Vanira agents for the authenticated client. Filter with kind=calling_agent or digital_human (digital avatar).",
     {
       kind: z
         .enum(["calling_agent", "digital_human"])
@@ -26,7 +27,7 @@ export function registerAgentTools(server: McpServer, client: VaniraClient) {
     },
   );
 
-  server.tool(
+  register(server,
     "get_agent",
     "Get one Vanira agent by UUID (GET /assistant/:id), including prompt, voice, model, and transcription.",
     {
@@ -42,7 +43,7 @@ export function registerAgentTools(server: McpServer, client: VaniraClient) {
     },
   );
 
-  server.tool(
+  register(server,
     "create_calling_agent",
     "Create a phone / telephony voice agent (POST /assistant). Defaults to AZURE gpt-4.1-mini and Sarvam telephony STT when model/transcription omitted.",
     {

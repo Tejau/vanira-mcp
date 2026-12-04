@@ -1,0 +1,15 @@
+{
+  "name": "vanira-plugins",
+  "description": "Official Vanira plugins for Claude: voice AI agents, phone calls, campaigns and leads.",
+  "owner": {
+    "name": "Vanira",
+    "url": "https://vanira.io"
+  },
+  "plugins": [
+    {
+      "name": "vanira",
+      "source": "./plugin",
+      "description": "Vanira voice AI: agents, phone calls, campaigns and leads."
+    }
+  ]
+}

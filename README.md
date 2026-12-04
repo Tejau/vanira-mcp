@@ -9,7 +9,9 @@ Cursor / Claude  →  @vanira/mcp  →  https://api.vanira.io
                                       (X-API-Key: sk_live_*)
 ```
 
-## Tools (v0.1)
+## Tools (v0.1.1)
+
+Every tool has a title and MCP annotations: the list/get tools are read-only, `create_calling_agent` writes, and `trigger_call` is marked destructive (it places a real, billed phone call), so hosts like Claude ask before running it. `list_leads` and `list_campaigns` return 50 rows per page (`limit`, `offset`, `search`).
 
 | Tool | API |
 |------|-----|
@@ -34,6 +36,15 @@ Cursor / Claude  →  @vanira/mcp  →  https://api.vanira.io
 2. Add the MCP server to your client (examples below).
 3. Ask the agent things like: “List my calling agents” or “Call +91… with agent \<uuid\>”.
 
+### Claude Code plugin
+
+```bash
+claude plugin marketplace add Tejau/vanira-mcp
+claude plugin install vanira@vanira-plugins
+```
+
+Claude asks for your API key once and keeps it in your system's secure credential store. The plugin lives in [`plugin/`](plugin/).
+
 ### Cursor (`~/.cursor/mcp.json` or project `.cursor/mcp.json`)
 
 ```json
@@ -41,7 +52,7 @@ Cursor / Claude  →  @vanira/mcp  →  https://api.vanira.io
   "mcpServers": {
     "vanira": {
       "command": "npx",
-      "args": ["-y", "@vanira/mcp"],
+      "args": ["-y", "@vanira/mcp@0.1.1"],
       "env": {
         "VANIRA_API_KEY": "sk_live_YOUR_KEY",
         "VANIRA_API_BASE": "https://api.vanira.io"
@@ -103,11 +114,20 @@ npm run build
 npm publish --access public
 ```
 
-## Safety
+## Data and safety
 
-- This package **only** calls the Vanira HTTP API with **your** key.
-- Do not commit API keys. Keep them in MCP env config.
+- This package **only** calls the Vanira HTTP API (`VANIRA_API_BASE`, default `https://api.vanira.io`) with **your** key. It sends nothing anywhere else, keeps no data on disk and has no telemetry.
+- Requests time out after 30 seconds.
+- Publishable keys (`pk_*`) are refused at start: use a secret key (`sk_live_*`).
+- Do not commit API keys. Keep them in MCP env config (the Claude plugin keeps it in your system's credential store).
 - `trigger_call` places real phone calls when `type` is `sip`.
+- Privacy policy: [vanira.io/legal/privacy](https://vanira.io/legal/privacy). Issues: [github.com/Tejau/vanira-mcp/issues](https://github.com/Tejau/vanira-mcp/issues).
+
+## Test
+
+```bash
+npm run smoke   # builds, lists tools over stdio, checks annotations and a bad-key 401
+```
 
 ## License
 
