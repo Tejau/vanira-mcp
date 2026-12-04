@@ -9,9 +9,9 @@ Cursor / Claude  →  @vanira/mcp  →  https://api.vanira.io
                                       (X-API-Key: sk_live_*)
 ```
 
-## Tools (v0.1.1)
+## Tools (v0.5)
 
-Every tool has a title and MCP annotations: the list/get tools are read-only, `create_calling_agent` writes, and `trigger_call` is marked destructive (it places a real, billed phone call), so hosts like Claude ask before running it. `list_leads` and `list_campaigns` return 50 rows per page (`limit`, `offset`, `search`).
+Every tool has a title and MCP annotations: the list/get tools are read-only, `create_calling_agent` and `pause_campaign` write, and the tools that place calls (`trigger_call`, `create_campaign`, `add_campaign_leads`, `start_campaign`, `schedule_campaign_start`, `resume_campaign`) are marked destructive, so hosts like Claude ask before running them. `list_leads` and `list_campaigns` return 50 rows per page (`limit`, `offset`, `search`).
 
 | Tool | API |
 |------|-----|
@@ -26,6 +26,13 @@ Every tool has a title and MCP annotations: the list/get tools are read-only, `c
 | `get_call` | `GET /calls/:id` |
 | `list_campaigns` | `GET /campaigns` |
 | `get_campaign` | `GET /campaigns/:id` |
+| `list_campaign_leads` | `GET /campaigns/:id/prospects` |
+| `create_campaign` | `POST /campaigns` (up to 50 leads; paused unless started or scheduled) |
+| `add_campaign_leads` | `POST /campaigns/:id/add-prospects` |
+| `start_campaign` | `POST /campaigns/:id/start` |
+| `schedule_campaign_start` | `POST /campaigns/:id/schedule-start` |
+| `pause_campaign` | `POST /campaigns/:id/pause` |
+| `resume_campaign` | `POST /campaigns/:id/resume` |
 | `list_leads` | `GET /leads` |
 | `get_lead` | `GET /leads/:id` |
 | `list_lead_groups` | `GET /leads/groups` |
@@ -36,16 +43,22 @@ Every tool has a title and MCP annotations: the list/get tools are read-only, `c
 2. Add the MCP server to your client (examples below).
 3. Ask the agent things like: “List my calling agents” or “Call +91… with agent \<uuid\>”.
 
-### Claude Code plugin (hosted, nothing to install)
+### Claude plugin
+
+For Claude's plugin directory there is a separate, restricted plugin (test calls and results only): [github.com/Tejau/vanira-claude-plugin](https://github.com/Tejau/vanira-claude-plugin). It connects to `https://api.vanira.io/mcp/claude`.
+
+### Hosted MCP server (every tool, nothing to install)
+
+Any MCP client that supports Streamable HTTP (Cursor, Claude Code, your own agents) can use Vanira's main hosted server, which has every tool, including calls to any number and creating, starting, scheduling, pausing and resuming campaigns:
+
+- URL: `https://api.vanira.io/mcp`
+- Header: `Authorization: Bearer sk_live_...`
 
 ```bash
-claude plugin marketplace add Tejau/vanira-mcp
-claude plugin install vanira@vanira-plugins
+claude mcp add --transport http vanira https://api.vanira.io/mcp --header "Authorization: Bearer sk_live_YOUR_KEY"
 ```
 
-Claude asks for your API key once and keeps it in your system's secure credential store. The plugin connects to Vanira's hosted MCP server at `https://api.vanira.io/mcp` (this package's tools plus campaign results), so nothing runs on your computer. It lives in [`plugin/`](plugin/).
-
-Any MCP client that supports Streamable HTTP can use the hosted server too: URL `https://api.vanira.io/mcp`, header `Authorization: Bearer sk_live_...`.
+You are responsible for having the consent the law requires to call each number with an AI agent, and for any AI-disclosure and call-recording notices (set them in your agent's welcome message).
 
 ### Cursor (`~/.cursor/mcp.json` or project `.cursor/mcp.json`)
 
@@ -54,7 +67,7 @@ Any MCP client that supports Streamable HTTP can use the hosted server too: URL 
   "mcpServers": {
     "vanira": {
       "command": "npx",
-      "args": ["-y", "@vanira/mcp@0.1.1"],
+      "args": ["-y", "@vanira/mcp@0.5.0"],
       "env": {
         "VANIRA_API_KEY": "sk_live_YOUR_KEY",
         "VANIRA_API_BASE": "https://api.vanira.io"
@@ -121,8 +134,8 @@ npm publish --access public
 - This package **only** calls the Vanira HTTP API (`VANIRA_API_BASE`, default `https://api.vanira.io`) with **your** key. It sends nothing anywhere else, keeps no data on disk and has no telemetry.
 - Requests time out after 30 seconds.
 - Publishable keys (`pk_*`) are refused at start: use a secret key (`sk_live_*`).
-- Do not commit API keys. Keep them in MCP env config (the Claude plugin keeps it in your system's credential store).
-- `trigger_call` places a real phone call when `type` is `sip`. The hosted plugin limits it to one test call at a time to someone who agreed to it and knows an AI agent is calling (the user's own phone or a consenting colleague), 20 per hour per account. It cannot create, start or schedule campaigns.
+- Do not commit API keys. Keep them in MCP env config .
+- `trigger_call` and the campaign tools that start calling place real phone calls that use your Vanira balance. You are responsible for having the consent the law requires to call each number with an AI agent, and for any AI-disclosure and call-recording notices (set them in your agent's welcome message).
 - Privacy policy: [vanira.io/legal/privacy](https://vanira.io/legal/privacy). Issues: [github.com/Tejau/vanira-mcp/issues](https://github.com/Tejau/vanira-mcp/issues).
 
 ## Test

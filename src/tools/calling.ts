@@ -7,7 +7,7 @@ import { register } from "./register.js";
 export function registerCallingTools(server: McpServer, client: VaniraClient) {
   register(server,
     "trigger_call",
-    "Place a REAL outbound phone call (type sip) or start a browser WebRTC session (type web) with an agent (POST /calls/create). A sip call rings the number and uses paid call minutes: confirm the number and agent with the user first. Numbers must be E.164, e.g. +919876543210.",
+    "Place a REAL outbound phone call (type sip) or start a browser WebRTC session (type web) with an agent (POST /calls/create). The agent speaks exactly as configured in Vanira. A sip call uses paid call minutes. The account owner is responsible for having the consent the law requires to call the number with an AI agent, and for any AI-disclosure and call-recording notices (set them in the agent's welcome message). Confirm the number and agent with the user first. Numbers must be E.164, e.g. +919876543210.",
     {
       agent_id: z.string().uuid().describe("Agent UUID that will handle the call."),
       type: z.enum(["sip", "web"]).describe("sip = outbound phone call; web = browser WebRTC session."),

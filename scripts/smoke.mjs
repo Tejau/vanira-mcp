@@ -8,6 +8,8 @@ const expected = [
   "list_voices", "list_models", "list_transcription_models", "list_agents", "get_agent",
   "create_calling_agent", "trigger_call", "list_calls", "get_call", "list_campaigns",
   "get_campaign", "list_leads", "get_lead", "list_lead_groups",
+  "list_campaign_leads", "create_campaign", "add_campaign_leads", "start_campaign",
+  "schedule_campaign_start", "pause_campaign", "resume_campaign",
 ];
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
 
