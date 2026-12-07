@@ -9,33 +9,30 @@ Cursor / Claude  →  @vanira/mcp  →  https://api.vanira.io
                                       (X-API-Key: sk_live_*)
 ```
 
-## Tools (v0.5)
+## Tools (v0.6)
 
-Every tool has a title and MCP annotations: the list/get tools are read-only, `create_calling_agent` and `pause_campaign` write, and the tools that place calls (`trigger_call`, `create_campaign`, `add_campaign_leads`, `start_campaign`, `schedule_campaign_start`, `resume_campaign`) are marked destructive, so hosts like Claude ask before running them. `list_leads` and `list_campaigns` return 50 rows per page (`limit`, `offset`, `search`).
+Every tool has a title and MCP annotations: list/get tools are read-only; call-placing tools are marked destructive. Agent configure tools (update, parts, presets/tools, human transfer, TTS, data collection, prompt history) match the hosted `POST /mcp` server.
 
 | Tool | API |
 |------|-----|
 | `list_voices` | `GET /discovery/voices` |
 | `list_models` | `GET /discovery/models` |
 | `list_transcription_models` | `GET /discovery/transcription-models` |
-| `list_agents` | `GET /assistant` |
-| `get_agent` | `GET /assistant/:id` |
-| `create_calling_agent` | `POST /assistant` |
+| `list_tool_presets` / `get_tool_preset_catalog` | `GET /discovery/tool-presets` |
+| `list_agents` / `get_agent` | `GET /assistant` · `GET /assistant/:id` |
+| `create_calling_agent` / `update_agent` / `delete_agent` / `duplicate_agent` | `POST/PATCH/DELETE /assistant` · `POST /assistant/duplicate-agent` |
+| `list_agent_parts` / `upsert_agent_part` / `delete_agent_part` | `/assistant/:id/parts` |
+| `list_client_tools` / `list_agent_tools` / `attach_agent_tool` / `detach_agent_tool` | `/tools` · `/assistant/:id/tools` |
+| `create_tool_from_preset` | `POST /tools` (+ optional attach) |
+| `get_human_transfer_rules` / `set_human_transfer_rules` | `/assistant/:id/human-transfer-rules` |
+| `list_tts_replacements` / `create_tts_replacement` / `delete_tts_replacement` | TTS dictionary |
+| `list_data_collection` / `create_data_collection` / `delete_data_collection` | data-collection |
+| `list_prompt_history` / `restore_prompt_history` | prompt-history |
 | `trigger_call` | `POST /calls/create` |
-| `list_calls` | `GET /calls` |
-| `get_call` | `GET /calls/:id` |
-| `list_campaigns` | `GET /campaigns` |
-| `get_campaign` | `GET /campaigns/:id` |
-| `list_campaign_leads` | `GET /campaigns/:id/prospects` |
-| `create_campaign` | `POST /campaigns` (up to 50 leads; paused unless started or scheduled) |
-| `add_campaign_leads` | `POST /campaigns/:id/add-prospects` |
-| `start_campaign` | `POST /campaigns/:id/start` |
-| `schedule_campaign_start` | `POST /campaigns/:id/schedule-start` |
-| `pause_campaign` | `POST /campaigns/:id/pause` |
-| `resume_campaign` | `POST /campaigns/:id/resume` |
-| `list_leads` | `GET /leads` |
-| `get_lead` | `GET /leads/:id` |
-| `list_lead_groups` | `GET /leads/groups` |
+| `list_calls` / `get_call` | `GET /calls` |
+| `list_campaigns` / `get_campaign` / `list_campaign_leads` | campaigns |
+| `create_campaign` / `add_campaign_leads` / `start_campaign` / `schedule_campaign_start` / `pause_campaign` / `resume_campaign` | campaigns |
+| `list_leads` / `get_lead` / `list_lead_groups` | leads |
 
 ## Setup
 
@@ -67,7 +64,7 @@ You are responsible for having the consent the law requires to call each number 
   "mcpServers": {
     "vanira": {
       "command": "npx",
-      "args": ["-y", "@vanira/mcp@0.5.0"],
+      "args": ["-y", "@vanira/mcp@0.6.0"],
       "env": {
         "VANIRA_API_KEY": "sk_live_YOUR_KEY",
         "VANIRA_API_BASE": "https://api.vanira.io"

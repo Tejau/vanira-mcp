@@ -13,6 +13,7 @@ import { loadConfig } from "./config.js";
 import { VaniraClient } from "./client.js";
 import { registerDiscoveryTools } from "./tools/discovery.js";
 import { registerAgentTools } from "./tools/agents.js";
+import { registerAgentConfigTools } from "./tools/agentConfig.js";
 import { registerCallingTools } from "./tools/calling.js";
 import { registerCampaignTools } from "./tools/campaigns.js";
 import { registerLeadTools } from "./tools/leads.js";
@@ -31,6 +32,7 @@ async function main() {
 
   registerDiscoveryTools(server, client);
   registerAgentTools(server, client);
+  registerAgentConfigTools(server, client);
   registerCallingTools(server, client);
   registerCampaignTools(server, client);
   registerLeadTools(server, client);

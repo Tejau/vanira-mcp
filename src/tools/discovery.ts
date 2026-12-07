@@ -99,7 +99,7 @@ export function registerDiscoveryTools(server: McpServer, client: VaniraClient) 
 
   register(server,
     "list_transcription_models",
-    "List active speech-to-text (STT) models (GET /discovery/transcription-models). Prefer sarvam-saaras-realtime-v4-telephony for phone agents.",
+    "List active speech-to-text (STT) models (GET /discovery/transcription-models). Prefer saaras:v4 (SARVAM) for phone agents.",
     {
       provider: z.string().optional().describe("Optional filter, e.g. SARVAM, DEEPGRAM."),
     },
@@ -116,6 +116,36 @@ export function registerDiscoveryTools(server: McpServer, client: VaniraClient) 
           );
         }
         return jsonResult({ count: models.length, models });
+      } catch (err) {
+        return errorResult(err);
+      }
+    },
+  );
+
+  register(server,
+    "list_tool_presets",
+    "List Vanira SDK UI presets (GET /discovery/tool-presets). Pass a preset_id to create_tool_from_preset.",
+    {
+      search: z.string().optional().describe("Optional filter on preset id or name."),
+    },
+    async ({ search }) => {
+      try {
+        return jsonResult(await client.get("/discovery/tool-presets", { search }));
+      } catch (err) {
+        return errorResult(err);
+      }
+    },
+  );
+
+  register(server,
+    "get_tool_preset_catalog",
+    "Fetch the SDK tool preset catalog via GET /discovery/tool-presets (same as list_tool_presets). Use a returned preset_id with create_tool_from_preset.",
+    {
+      search: z.string().optional().describe("Optional filter on preset id or name."),
+    },
+    async ({ search }) => {
+      try {
+        return jsonResult(await client.get("/discovery/tool-presets", { search }));
       } catch (err) {
         return errorResult(err);
       }

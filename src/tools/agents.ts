@@ -80,7 +80,7 @@ export function registerAgentTools(server: McpServer, client: VaniraClient) {
           model: z.string(),
         })
         .optional()
-        .describe("STT config. Recommended: { provider: SARVAM, model: sarvam-saaras-realtime-v4-telephony }."),
+        .describe("STT config. Recommended: { provider: SARVAM, model: saaras:v4 }."),
     },
     async (args) => {
       try {
@@ -95,7 +95,7 @@ export function registerAgentTools(server: McpServer, client: VaniraClient) {
           model: args.model || { provider: "AZURE", model: "gpt-4.1-mini" },
           transcription: args.transcription || {
             provider: "SARVAM",
-            model: "sarvam-saaras-realtime-v4-telephony",
+            model: "saaras:v4",
           },
         };
         if (args.voice_id) body.voice_id = args.voice_id;
